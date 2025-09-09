@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TDA en JavaScript y PHP - Infografía</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .definition {
+            background: linear-gradient(135deg, #a8edea, #fed6e3);
+            padding: 30px;
+            text-align: center;
+            border-bottom: 3px solid #ee5a24;
+        }
+        
+        .definition h2 {
+            color: #2d3436;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+        
+        .definition p {
+            font-size: 1.1rem;
+            color: #636e72;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .languages-section {
+            display: flex;
+            min-height: 600px;
+        }
+        
+        .javascript-section, .php-section {
+            flex: 1;
+            padding: 40px 30px;
+        }
+        
+        .javascript-section {
+            background: linear-gradient(135deg, #ffecd2, #fcb69f);
+            border-right: 3px solid #ee5a24;
+        }
+        
+        .php-section {
+            background: linear-gradient(135deg, #a8caba, #5d4e75);
+        }
+        
+        .language-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #2d3436;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .tda-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid #ee5a24;
+        }
+        
+        .tda-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .tda-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2d3436;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .tda-icon {
+            width: 30px;
+            height: 30px;
+            margin-right: 10px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ee5a24, #feca57);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .tda-description {
+            font-size: 0.95rem;
+            color: #636e72;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        
+        .operations {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 3px solid #00b894;
+        }
+        
+        .operations h4 {
+            color: #00b894;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        
+        .operations ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .operations li {
+            background: white;
+            margin: 5px 0;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            color: #2d3436;
+            border-left: 3px solid #00cec9;
+        }
+        
+        .comparison-section {
+            background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        .comparison-title {
+            font-size: 2rem;
+            color: #2d3436;
+            margin-bottom: 30px;
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .comparison-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-top: 5px solid #e17055;
+        }
+        
+        .comparison-card h3 {
+            color: #2d3436;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .comparison-table th {
+            background: linear-gradient(135deg, #636e72, #2d3436);
+            color: white;
+            padding: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .comparison-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+            font-size: 0.95rem;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .applications {
+            background: linear-gradient(135deg, #fd79a8, #fdcb6e);
+            padding: 40px 30px;
+            color: white;
+        }
+        
+        .applications h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .app-card {
+            background: white;
+            color: #2d3436;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .app-card h3 {
+            color: #e17055;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .footer {
+            background: #2d3436;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .footer h3 {
+            margin-bottom: 15px;
+        }
+        
+        .footer p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            line-height: 1.5;
+        }
+        
+        @media (max-width: 768px) {
+            .languages-section {
+                flex-direction: column;
+            }
+            
+            .javascript-section {
+                border-right: none;
+                border-bottom: 3px solid #ee5a24;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .language-title {
+                font-size: 1.5rem;
+            }
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #a8e6cf 0%, #dcedc8 100%);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🔗 Tipos Abstractos de Datos (TDA)</h1>
+            <p>Análisis Comparativo entre JavaScript y PHP</p>
+        </div>
+        
+        <!-- Definición -->
+        <div class="definition">
+            <h2>¿Qué es un Tipo Abstracto de Datos?</h2>
+            <p>Un <span class="highlight">TDA</span> es un modelo matemático que define un conjunto de valores y las operaciones que se pueden realizar sobre estos datos, sin especificar cómo se implementan internamente. Proporciona <strong>encapsulación</strong> y <strong>abstracción</strong>, permitiendo a los programadores trabajar con estructuras de datos complejas de manera intuitiva.</p>
+        </div>
+        
+        <!-- Sección de Lenguajes -->
+        <div class="languages-section">
+            <!-- JavaScript -->
+            <div class="javascript-section">
+                <h2 class="language-title">🟨 JavaScript</h2>
+                
+                <div class="tda-card">
+                    <div class="tda-name">
+                        <div class="tda-icon">A</div>
+                        Array
+                    </div>
+                    <div class="tda-description">
+                        Estructura de datos ordenada que permite almacenar múltiples valores bajo un solo nombre. Dinámico y flexible.
+                    </div>
+                    <div class="operations">
+                        <h4>🔧 Operaciones Principales:</h4>
+                        <ul>
+                            <li>push() - Agregar elementos</li>
+                            <li>pop() - Remover último elemento</li>
+                            <li>shift() - Remover primer elemento</li>
+                            <li>map() - Transformar elementos</li>
+                            <li>filter() - Filtrar elementos</li>
+                            <li>forEach() - Iterar elementos</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tda-card">
+                    <div class="tda-name">
+                        <div class="tda-icon">O</div>
+                        Object
+                    </div>
+                    <div class="tda-description">
+                        Colección de pares clave-valor. Fundamental en JavaScript para representar entidades complejas.
+                    </div>
+                    <div class="operations">
+                        <h4>🔧 Operaciones Principales:</h4>
+                        <ul>
+                            <li>Object.keys() - Obtener claves</li>
+                            <li>Object.values() - Obtener valores</li>
+                            <li>hasOwnProperty() - Verificar propiedad</li>
+                            <li>delete - Eliminar propiedades</li>
+                            <li>Object.assign() - Copiar propiedades</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tda-card">
+                    <div class="tda-name">
+                        <div class="tda-icon">M</div>
+                        Map
+                    </div>
+                    <div class="tda-description">
+                        Colección de pares clave-valor que permite claves de cualquier tipo. Mantiene el orden de inserción.
+                    </div>
+                    <div class="operations">
+                        <h4>🔧 Operaciones Principales:</h4>
+                        <ul>
+                            <li>set() - Establecer valor</li>
+                            <li>get() - Obtener valor</li>
+                            <li>has() - Verificar existencia</li>
+                            <li>delete() - Eliminar entrada</li>
+                            <li>clear() - Limpiar todo</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tda-card">
+                    <div class="tda-name">
+                        <div class="tda-icon">S</div>
+                        Set
+                    </div>
+                    <div class="tda-description">
+                        Colección de valores únicos. Útil para eliminar duplicados y operaciones de conjuntos.
+                    </div>
+                    <div class="operations">
+                        <h4>🔧 Operaciones Principales:</h4>
+                        <ul>
+                            <li>add() - Agregar valor</li>
+                            <li>has() - Verificar existencia</li>
+                            <li>delete() - Eliminar valor</li>
+                            <li>clear() - Limpiar conjunto</li>
+                            <li>forEach() - Iterar valores</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PHP -->
+            <div class="php-section">
+                <h2 class="language-title" style="color: white;">🟦 PHP</h2>
+                
+                <div class="tda-card">
+                    <div class="tda-name">
+                        <div class="tda-icon">A</div>
+                        Array Indexado
+                    </div>
+                    <div class="tda-description">
+                        Lista ordenada con índices numéricos secuenciales. Flexible y dinámico como en JavaScript.
+                    </div>
+                    <div class="operations">
+                        <h4>🔧 Operaciones Principales:</h4>
+                        <ul>
+                            <li>array_push() - Agregar elementos</li>
+                            <li>array_pop() - Remover último</li>
+                            <li>array_shift() - Remover primero</li>
+                            <li>array_map() - Transformar</li>
+                            <li>array_filter() - Filtrar</li>
+                            <li>foreach - Iterar</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tda-card">
+                    <div class="tda-name">
+                        <div class="tda-icon">H</div>
+                        Array Asociativo
+                    </div>
+                    <div class="tda-description">
+                        Equivalente a los objetos de JavaScript. Almacena pares clave-valor con claves personalizadas.
+                    </div>
+                    <div class="operations">
+                        <h4>🔧 Operaciones Principales:</h4>
+                        <ul>
+                            <li>array_keys() - Obtener claves</li>
+                            <li>array_values() - Obtener valores</li>
+                            <li>isset() - Verificar existencia</li>
+                            <li>unset() - Eliminar elemento</li>
+                            <li>array_merge() - Combinar arrays</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tda-card">
+                    <div class="tda-name">
+                        <div class="tda-icon">S</div>
+                        SplStack
+                    </div>
+                    <div class="tda-description">
+                        Implementación de pila (LIFO). Parte de la Standard PHP Library (SPL) para estructuras especializadas.
+                    </div>
+                    <div class="operations">
+                        <h4>🔧 Operaciones Principales:</h4>
+                        <ul>
+                            <li>push() - Apilar elemento</li>
+                            <li>pop() - Desapilar elemento</li>
+                            <li>top() - Ver elemento superior</li>
+                            <li>isEmpty() - Verificar si vacía</li>
+                            <li>count() - Contar elementos</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tda-card">
+                    <div class="tda-name">
+                        <div class="tda-icon">Q</div>
+                        SplQueue
+                    </div>
+                    <div class="tda-description">
+                        Implementación de cola (FIFO). Ideal para procesamiento secuencial de elementos.
+                    </div>
+                    <div class="operations">
+                        <h4>🔧 Operaciones Principales:</h4>
+                        <ul>
+                            <li>enqueue() - Encolar elemento</li>
+                            <li>dequeue() - Desencolar</li>
+                            <li>bottom() - Ver primer elemento</li>
+                            <li>isEmpty() - Verificar vacía</li>
+                            <li>count() - Contar elementos</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Comparación -->
+        <div class="comparison-section">
+            <h2 class="comparison-title">📊 Comparación Directa</h2>
+            
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Aspecto</th>
+                        <th>JavaScript</th>
+                        <th>PHP</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Tipado</strong></td>
+                        <td>Dinámico y débil</td>
+                        <td>Dinámico y débil</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Arrays</strong></td>
+                        <td>Siempre dinámicos, métodos integrados</td>
+                        <td>Indexados y asociativos, funciones globales</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Objetos/Maps</strong></td>
+                        <td>Object nativo, Map para casos avanzados</td>
+                        <td>Arrays asociativos principalmente</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Conjuntos únicos</strong></td>
+                        <td>Set nativo con métodos especializados</td>
+                        <td>array_unique() o implementación manual</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Rendimiento</strong></td>
+                        <td>Optimizado para cliente, motor V8</td>
+                        <td>Optimizado para servidor, Zend Engine</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Estructuras Especiales</strong></td>
+                        <td>WeakMap, WeakSet para gestión memoria</td>
+                        <td>SPL: Stack, Queue, Heap, etc.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Aplicaciones -->
+        <div class="applications">
+            <h2>🚀 Aplicaciones Prácticas</h2>
+            
+            <div class="app-grid">
+                <div class="app-card">
+                    <h3>JavaScript - Frontend</h3>
+                    <p><strong>Arrays:</strong> Listas de tareas, carrito de compras, datos de APIs</p>
+                    <p><strong>Objects:</strong> Estado de componentes, configuraciones, datos de usuario</p>
+                    <p><strong>Maps:</strong> Caching, relaciones complejas, metadatos</p>
+                    <p><strong>Sets:</strong> Tags únicos, filtros, eliminación de duplicados</p>
+                </div>
+                
+                <div class="app-card">
+                    <h3>PHP - Backend</h3>
+                    <p><strong>Arrays Indexados:</strong> Resultados de DB, listas de archivos, datos de formularios</p>
+                    <p><strong>Arrays Asociativos:</strong> Configuraciones, datos JSON, mapeo de URLs</p>
+                    <p><strong>SPL Stack:</strong> Historial de navegación, undo/redo</p>
+                    <p><strong>SPL Queue:</strong> Procesamiento de trabajos, eventos en orden</p>
+                </div>
+                
+                <div class="app-card">
+                    <h3>Casos de Uso Comunes</h3>
+                    <p><strong>E-commerce:</strong> Gestión de productos, carritos, inventario</p>
+                    <p><strong>CMS:</strong> Menús, taxonomías, relaciones de contenido</p>
+                    <p><strong>APIs REST:</strong> Serialización, filtrado, paginación</p>
+                    <p><strong>Aplicaciones SPA:</strong> Estado global, routing, caching</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <h3>🎯 Conclusiones Clave</h3>
+            <p>
+                <strong>JavaScript</strong> ofrece TDA nativos modernos (Map, Set) optimizados para aplicaciones web interactivas.<br>
+                <strong>PHP</strong> proporciona arrays flexibles y la biblioteca SPL para estructuras especializadas en desarrollo backend.<br>
+                Ambos lenguajes permiten implementar eficientemente los principales patrones de TDA según el contexto de aplicación.
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        // Animaciones suaves al hacer scroll
+        const cards = document.querySelectorAll('.tda-card, .comparison-card, .app-card');
+        
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        cards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+        
+        // Efecto hover mejorado
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-8px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
